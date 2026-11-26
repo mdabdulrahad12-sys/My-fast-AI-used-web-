@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex International Academy — Class Routine & Resource Hub</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter for crisp One UI typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome 6 for clean monochrome vector icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: ['class', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          borderRadius: {
+            'oneui': '26px',
+            'oneui-sm': '18px',
+            'oneui-pill': '9999px',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       SAMSUNG ONE UI MONOCHROME DESIGN TOKENS (LIGHT & AMOLED DARK)
+       ========================================================================== */
+    :root {
+      --bg-canvas: #F4F5F7;
+      --bg-surface: #FFFFFF;
+      --bg-surface-elevated: #FAFAFB;
+      --bg-subtle: #EAECEF;
+      --text-primary: #111111;
+      --text-secondary: #52525B;
+      --text-muted: #71717A;
+      --border-hairline: #E4E4E7;
+      --accent-solid: #111111;
+      --accent-solid-text: #FFFFFF;
+      --accent-hover: #27272A;
+      --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.03);
+      --shadow-float: 0 12px 32px -4px rgba(0, 0, 0, 0.08);
+      --completed-bg: #F4F4F5;
+      --completed-border: #D4D4D8;
+      --completed-badge-bg: #27272A;
+      --completed-badge-text: #FAFAFA;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #000000;          /* True Samsung AMOLED Black */
+      --bg-surface: #121214;         /* One UI Dark Card Surface */
+      --bg-surface-elevated: #1C1C1F;
+      --bg-subtle: #242429;
+      --text-primary: #FAFAFA;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --border-hairline: #27272A;
+      --accent-solid: #FFFFFF;
+      --accent-solid-text: #09090B;
+      --accent-hover: #E4E4E7;
+      --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.5);
+      --shadow-float: 0 14px 36px rgba(0, 0, 0, 0.7);
+      --completed-bg: #18181B;
+      --completed-border: #3F3F46;
+      --completed-badge-bg: #E4E4E7;
+      --completed-badge-text: #09090B;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* One UI Squircle Cards */
+    .oneui-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 26px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.2s ease;
+    }
+
+    .oneui-card-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-float);
+    }
+
+    .oneui-subcard {
+      background-color: var(--bg-surface-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* One UI Buttons */
+    .btn-oneui-primary {
+      background-color: var(--accent-solid);
+      color: var(--accent-solid-text);
+      border-radius: 9999px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .btn-oneui-primary:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+      transform: scale(0.99);
+    }
+    .btn-oneui-primary:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .btn-oneui-secondary {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 9999px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .btn-oneui-secondary:hover:not(:disabled) {
+      border-color: var(--text-primary);
+    }
+
+    /* Custom Radio Buttons for Attendance */
+    .oneui-radio {
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--text-muted);
+      border-radius: 50%;
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background-color: var(--bg-surface);
+    }
+    .oneui-radio::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      transform: scale(0);
+      transition: transform 0.15s ease;
+      background-color: var(--accent-solid);
+    }
+    .oneui-radio:checked {
+      border-color: var(--accent-solid);
+    }
+    .oneui-radio:checked::before {
+      transform: scale(1);
+    }
+    .oneui-radio:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Hero Subtle Monochrome Architectural Grid */
+    .hero-pattern {
+      background-image: radial-gradient(var(--border-hairline) 1.25px, transparent 1.25px);
+      background-size: 22px 22px;
+    }
+
+    /* Drag & Drop Active State */
+    .dropzone-active {
+      border-color: var(--text-primary) !important;
+      background-color: var(--bg-subtle) !important;
+      transform: scale(1.01);
+    }
+
+    /* Completed Class Card Styling (Distinct visual state when class time has passed) */
+    .routine-completed {
+      background-color: var(--completed-bg);
+      border-color: var(--completed-border);
+      opacity: 0.86;
+    }
+    .routine-completed .status-pill {
+      background-color: var(--completed-badge-bg);
+      color: var(--completed-badge-text);
+    }
+
+    /* Search Highlight Pulse */
+    @keyframes pulseHighlight {
+      0% { box-shadow: 0 0 0 0 rgba(128, 128, 128, 0.55); }
+      70% { box-shadow: 0 0 0 10px rgba(128, 128, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(128, 128, 128, 0); }
+    }
+    .search-match-highlight {
+      border-color: var(--text-primary) !important;
+      animation: pulseHighlight 1.4s ease-out 2;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-canvas);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-hairline);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    /* Toast Notification Banner */
+    #toastBanner {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-zinc-900 selection:text-white dark:selection:bg-white dark:selection:text-black">
+
+  <!-- ========================================================================
+       STICKY ONE UI NAVIGATION BAR
+       ======================================================================== -->
+  <header class="sticky top-0 z-50 border-b backdrop-blur-xl transition-colors duration-200"
+          style="background-color: color-mix(in srgb, var(--bg-surface) 88%, transparent); border-color: var(--border-hairline);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3 lg:h-20 lg:py-0">
+
+        <!-- LEFT: School Logo & School Name -->
+        <a href="#home" class="flex items-center gap-3 group shrink-0">
+          <div class="w-11 h-11 rounded-2xl flex items-center justify-center transition-transform duration-200 group-hover:scale-105"
+               style="background-color: var(--accent-solid); color: var(--accent-solid-text);">
+            <!-- Custom Monochrome School Emblem SVG -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M6 10.5v5.5c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-5.5"/>
+              <path d="M22 7v7"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-base sm:text-lg tracking-tight block leading-none">
+              Apex Academy
+            </span>
+            <span class="text-[11px] font-medium tracking-wider uppercase opacity-65 block mt-1">
+              One Campus Portal
+            </span>
+          </div>
+        </a>
+
+        <!-- CENTER: Global Search Bar & Button (Searches Class Routine & Shared Resources) -->
+        <div class="order-3 lg:order-2 w-full lg:w-auto lg:flex-1 lg:max-w-md mx-auto">
+          <form id="globalSearchForm" class="relative flex items-center w-full">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 text-xs opacity-50 pointer-events-none"></i>
+            <input
+              type="text"
+              id="globalSearchInput"
+              placeholder="Search class routine or shared resources..."
+              aria-label="Search class routine or shared resources"
+              class="w-full pl-10 pr-24 py-2.5 text-sm rounded-full border outline-none transition-all"
+              style="background-color: var(--bg-subtle); border-color: var(--border-hairline); color: var(--text-primary);"
+            />
+            <button
+              type="submit"
+              class="btn-oneui-primary absolute right-1.5 px-4 py-1.5 text-xs tracking-wide cursor-pointer">
+              Search
+            </button>
+          </form>
+          <!-- Live Quick Search Dropdown Results -->
+          <div id="globalSearchDropdown"
+               class="hidden absolute mt-2 w-full max-w-md rounded-2xl border p-3 shadow-2xl z-50"
+               style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+            <div class="flex items-center justify-between pb-2 mb-2 border-b text-xs font-semibold opacity-70"
+                 style="border-color: var(--border-hairline);">
+              <span id="searchSummaryLabel">Matching Results</span>
+              <button type="button" id="clearSearchBtn" class="underline hover:opacity-100 cursor-pointer">Clear</button>
+            </div>
+            <div id="searchResultsList" class="max-h-64 overflow-y-auto space-y-2 text-sm"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Navigation Links, Account with Profile Pic, and School Active Status -->
+        <div class="order-2 lg:order-3 flex items-center gap-2 sm:gap-4">
+          <nav class="hidden xl:flex items-center gap-1 text-sm font-medium">
+            <a href="#home" class="px-3 py-2 rounded-full hover:opacity-75 transition-opacity">Home</a>
+            <a href="#attendance" class="px-3 py-2 rounded-full hover:opacity-75 transition-opacity">Attendance</a>
+            <a href="#resources" class="px-3 py-2 rounded-full hover:opacity-75 transition-opacity">Resource</a>
+            <a href="#routine" class="px-3 py-2 rounded-full hover:opacity-75 transition-opacity">Routine</a>
+          </nav>
+
+          <!-- School Active Status Indicator (ON / OFF Toggleable) -->
+          <button
+            type="button"
+            id="schoolStatusToggle"
+            title="Click to toggle school campus active status"
+            class="flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-semibold cursor-pointer transition-all"
+            style="background-color: var(--bg-subtle); border-color: var(--border-hairline);">
+            <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-zinc-900 dark:bg-white animate-pulse"></span>
+            <span id="statusText">School ON</span>
+          </button>
+
+          <!-- Account Profile Badge with Photo -->
+          <a href="#attendance" id="navAccountBadge"
+             class="flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full border transition-all hover:opacity-90"
+             style="background-color: var(--bg-surface-elevated); border-color: var(--border-hairline);">
+            <img
+              id="navProfileImg"
+              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
+              onerror="this.src='https://placehold.co/80x80/18181b/ffffff?text=AA'"
+              alt="Account Profile"
+              class="w-7 h-7 rounded-full object-cover grayscale contrast-125 border"
+              style="border-color: var(--border-hairline);"
+            />
+            <div class="text-left leading-tight hidden sm:block">
+              <span id="navAccountName" class="text-xs font-bold block">Student Guest</span>
+              <span id="navAccountRole" class="text-[10px] opacity-60 block">Account</span>
+            </div>
+          </a>
+
+          <!-- Mobile Navigation Drawer Toggle -->
+          <button type="button" id="mobileMenuBtn" aria-label="Toggle Menu"
+                  class="xl:hidden w-10 h-10 rounded-full border flex items-center justify-center cursor-pointer"
+                  style="background-color: var(--bg-subtle); border-color: var(--border-hairline);">
+            <i class="fa-solid fa-bars text-sm"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Links Bar -->
+      <div id="mobileNavDrawer" class="hidden xl:hidden pb-3 pt-1 border-t flex flex-wrap gap-2 text-xs font-semibold"
+           style="border-color: var(--border-hairline);">
+        <a href="#home" class="px-3.5 py-2 rounded-full" style="background-color: var(--bg-subtle);">Home</a>
+        <a href="#attendance" class="px-3.5 py-2 rounded-full" style="background-color: var(--bg-subtle);">Attendance</a>
+        <a href="#resources" class="px-3.5 py-2 rounded-full" style="background-color: var(--bg-subtle);">Resource</a>
+        <a href="#routine" class="px-3.5 py-2 rounded-full" style="background-color: var(--bg-subtle);">Routine</a>
+        <a href="#videos" class="px-3.5 py-2 rounded-full" style="background-color: var(--bg-subtle);">Class Videos</a>
+        <a href="#courses" class="px-3.5 py-2 rounded-full" style="background-color: var(--bg-subtle);">Courses</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT CONTAINER
+       ======================================================================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10 sm:space-y-14">
+
+    <!-- ======================================================================
+         SECTION 1: HERO BANNER + TEACHER ATTENDANCE SYSTEM (WITH DATE LOCK)
+         ====================================================================== -->
+    <section id="home" class="space-y-8">
+      <!-- One UI Monochrome Hero Banner -->
+      <div class="oneui-card hero-pattern relative overflow-hidden p-7 sm:p-11 lg:p-14">
+        <div class="max-w-3xl relative z-10 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border"
+               style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+            <i class="fa-solid fa-circle-check text-[11px]"></i>
+            <span>Academic Session 2026 • Monochrome One UI Edition</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.12]">
+            Smart Class Routines, Daily Attendance &amp; Instant Resource Sharing.
+          </h1>
+
+          <p class="text-sm sm:text-base max-w-2xl leading-relaxed" style="color: var(--text-secondary);">
+            Built for clarity and zero distraction. Track live class periods, verify daily attendance with strict same-day integrity, stream recorded lectures by date, and exchange verified study notes in one unified workspace.
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center gap-3.5">
+            <a href="#courses" class="btn-oneui-primary px-7 py-3.5 text-sm inline-flex items-center gap-2.5 shadow-sm">
+              <span>Join Now</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+            <a href="#routine" class="btn-oneui-secondary px-6 py-3.5 text-sm inline-flex items-center gap-2">
+              <i class="fa-regular fa-calendar"></i>
+              <span>Today's Routine</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Architectural Monochrome Decorative Rings (Right Side Desktop) -->
+        <div class="hidden lg:block absolute -right-16 -bottom-24 w-96 h-96 rounded-full border-[28px] opacity-[0.06] pointer-events-none"
+             style="border-color: var(--text-primary);"></div>
+        <div class="hidden lg:block absolute right-16 -top-20 w-64 h-64 rounded-full border-[18px] opacity-[0.04] pointer-events-none"
+             style="border-color: var(--text-primary);"></div>
+      </div>
+
+      <!-- TEACHER ATTENDANCE PORTAL (Part of Section 1) -->
+      <div id="attendance" class="oneui-card p-6 sm:p-9 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-5"
+             style="border-color: var(--border-hairline);">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest opacity-60">Section 01 • Faculty Portal</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">Student Attendance Register</h2>
+            <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">
+              Authorized teachers must sign in with phone number and email. Attendance can only be recorded or modified on the current calendar date.
+            </p>
+          </div>
+
+          <!-- Date Selector & Strict Same-Day Lock Status -->
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="oneui-subcard px-4 py-2 flex items-center gap-2.5">
+              <i class="fa-regular fa-calendar-check text-sm opacity-75"></i>
+              <label for="attendanceDatePicker" class="text-xs font-semibold opacity-75">Register Date:</label>
+              <input
+                type="date"
+                id="attendanceDatePicker"
+                class="bg-transparent text-xs sm:text-sm font-bold outline-none cursor-pointer"
+              />
+            </div>
+            <button type="button" id="resetTodayDateBtn" class="btn-oneui-secondary px-3.5 py-2 text-xs cursor-pointer">
+              Today
+            </button>
+          </div>
+        </div>
+
+        <!-- Strict Date Warning Alert Banner ("Sotorkota") -->
+        <div id="dateLockAlert" class="hidden rounded-2xl border p-4 flex items-start gap-3.5"
+             style="background-color: var(--bg-subtle); border-color: var(--text-primary);">
+          <i class="fa-solid fa-lock mt-0.5 text-base"></i>
+          <div class="text-xs sm:text-sm">
+            <p class="font-bold">Read-Only Archive Mode (Strict Date Lock Active)</p>
+            <p class="opacity-80 mt-0.5">
+              Security Rule: Attendance records are strictly locked after the day passes. You cannot edit or submit attendance for past or future dates—only today's register (<span id="todayReadableLabel" class="font-semibold underline"></span>) is editable.
+            </p>
+          </div>
+        </div>
+
+        <!-- STEP 1: TEACHER LOGIN CARD (Visible until Teacher logs in) -->
+        <div id="teacherLoginContainer" class="max-w-xl mx-auto oneui-subcard p-6 sm:p-8 space-y-5">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"
+                 style="background-color: var(--accent-solid); color: var(--accent-solid-text);">
+              <i class="fa-solid fa-chalkboard-user text-lg"></i>
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-bold">Teacher Authentication Required</h3>
+              <p class="text-xs" style="color: var(--text-secondary);">
+                Verify your registered faculty phone number &amp; institutional email to unlock the attendance sheet.
+              </p>
+            </div>
+          </div>
+
+          <form id="teacherLoginForm" class="space-y-4">
+            <div>
+              <label for="teacherPhone" class="block text-xs font-semibold mb-1.5">Teacher Phone Number</label>
+              <input
+                type="tel"
+                id="teacherPhone"
+                required
+                placeholder="e.g. +880 1711-000000"
+                value="+880 1712-458900"
+                class="w-full px-4 py-3 text-sm rounded-2xl border outline-none transition-all"
+                style="background-color: var(--bg-surface); border-color: var(--border-hairline); color: var(--text-primary);"
+              />
+            </div>
+
+            <div>
+              <label for="teacherEmail" class="block text-xs font-semibold mb-1.5">Teacher Institutional Email</label>
+              <input
+                type="email"
+                id="teacherEmail"
+                required
+                placeholder="e.g. dr.rahman@apexacademy.edu"
+                value="dr.rahman@apexacademy.edu"
+                class="w-full px-4 py-3 text-sm rounded-2xl border outline-none transition-all"
+                style="background-color: var(--bg-surface); border-color: var(--border-hairline); color: var(--text-primary);"
+              />
+            </div>
+
+            <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span class="text-[11px] opacity-70">
+                <i class="fa-solid fa-shield-halved mr-1"></i> Demo credentials pre-filled for instant verification
+              </span>
+              <button type="submit" class="btn-oneui-primary px-6 py-3 text-sm cursor-pointer">
+                Login to Attendance Sheet
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- STEP 2: ATTENDANCE TABLE LAYOUT (Unlocked after Teacher Login) -->
+        <div id="attendanceSheetContainer" class="hidden space-y-5">
+          <!-- Authenticated Teacher Strip -->
+          <div class="oneui-subcard px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img
+                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120&q=80"
+                onerror="this.src='https://placehold.co/80x80/111111/ffffff?text=TR'"
+                alt="Dr. Tariq Rahman"
+                class="w-10 h-10 rounded-full object-cover grayscale border"
+                style="border-color: var(--border-hairline);"
+              />
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-bold" id="loggedInTeacherName">Dr. Tariq Rahman</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full"
+                        style="background-color: var(--accent-solid); color: var(--accent-solid-text);">
+                    VERIFIED TEACHER
+                  </span>
+                </div>
+                <p class="text-xs opacity-70" id="loggedInTeacherMeta">dr.rahman@apexacademy.edu • +880 1712-458900</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" id="markAllPresentBtn" class="btn-oneui-secondary px-3.5 py-1.5 text-xs cursor-pointer">
+                Mark All Present
+              </button>
+              <button type="button" id="teacherLogoutBtn" class="btn-oneui-secondary px-3.5 py-1.5 text-xs cursor-pointer">
+                Logout
+              </button>
+            </div>
+          </div>
+
+          <!-- Responsive Attendance Table -->
+          <div class="overflow-x-auto rounded-2xl border" style="border-color: var(--border-hairline);">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="text-xs uppercase tracking-wider border-b"
+                    style="background-color: var(--bg-subtle); border-color: var(--border-hairline);">
+                  <th class="py-3.5 px-4 font-bold">SL No</th>
+                  <th class="py-3.5 px-4 font-bold">Student Name</th>
+                  <th class="py-3.5 px-4 font-bold">Roll</th>
+                  <th class="py-3.5 px-4 font-bold text-center">Present</th>
+                  <th class="py-3.5 px-4 font-bold text-center">Absent</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTableBody" class="divide-y text-sm" style="border-color: var(--border-hairline);">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Summary & Submit Action -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+            <div class="flex items-center gap-4 text-xs sm:text-sm font-medium">
+              <span>Total: <strong id="totalStudentsCount">8</strong></span>
+              <span>Present: <strong id="presentStudentsCount">0</strong></span>
+              <span>Absent: <strong id="absentStudentsCount">0</strong></span>
+            </div>
+
+            <button type="button" id="submitAttendanceBtn" class="btn-oneui-primary px-8 py-3 text-sm cursor-pointer">
+              Submit Today's Attendance
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: DRAG & DROP RESOURCE SHARING HUB
+         ====================================================================== -->
+    <section id="resources" class="oneui-card p-6 sm:p-9 space-y-7">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b pb-5"
+           style="border-color: var(--border-hairline);">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest opacity-60">Section 02 • Academic Cloud</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">Resource Sharing Hub</h2>
+          <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">
+            Drag &amp; drop lecture PDFs, lab sheets, or study guides. Teacher uploads automatically display verified faculty photo badges.
+          </p>
+        </div>
+        <div class="text-xs font-semibold px-3.5 py-1.5 rounded-full border self-start md:self-auto"
+             style="background-color: var(--bg-subtle); border-color: var(--border-hairline);">
+          <span id="resourceTotalBadge">4 Shared Files</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left 5 Cols: Drag & Drop Uploader Card -->
+        <div class="lg:col-span-5 oneui-subcard p-5 sm:p-6 space-y-4">
+          <h3 class="font-display text-base font-bold">Share a New Resource</h3>
+
+          <!-- Role Switcher (Teacher vs Student) -->
+          <div>
+            <label class="block text-xs font-semibold mb-1.5">Uploader Identity</label>
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-full border"
+                 style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+              <button type="button" id="roleTeacherBtn"
+                      class="py-2 text-xs font-bold rounded-full transition-all cursor-pointer"
+                      style="background-color: var(--accent-solid); color: var(--accent-solid-text);">
+                <i class="fa-solid fa-user-tie mr-1"></i> Teacher
+              </button>
+              <button type="button" id="roleStudentBtn"
+                      class="py-2 text-xs font-bold rounded-full transition-all cursor-pointer opacity-70">
+                <i class="fa-solid fa-user-graduate mr-1"></i> Student
+              </button>
+            </div>
+          </div>
+
+          <!-- Uploader Name & Subject -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="uploaderNameInput" class="block text-xs font-semibold mb-1">Your Name</label>
+              <input
+                type="text"
+                id="uploaderNameInput"
+                value="Prof. Nadia Chowdhury"
+                placeholder="Enter your name"
+                class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border outline-none"
+                style="background-color: var(--bg-surface); border-color: var(--border-hairline); color: var(--text-primary);"
+              />
+            </div>
+            <div>
+              <label for="resourceSubjectInput" class="block text-xs font-semibold mb-1">Subject / Course</label>
+              <input
+                type="text"
+                id="resourceSubjectInput"
+                placeholder="e.g. Higher Physics"
+                class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border outline-none"
+                style="background-color: var(--bg-surface); border-color: var(--border-hairline); color: var(--text-primary);"
+              />
+            </div>
+          </div>
+
+          <!-- Drag & Drop Zone -->
+          <div id="resourceDropzone"
+               class="border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition-all space-y-2.5"
+               style="border-color: var(--border-hairline); background-color: var(--bg-surface);">
+            <input type="file" id="resourceFileInput" class="hidden" />
+            <div class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center"
+                 style="background-color: var(--bg-subtle);">
+              <i class="fa-solid fa-cloud-arrow-up text-lg"></i>
+            </div>
+            <p class="text-sm font-bold">Drag &amp; Drop your file here</p>
+            <p class="text-xs opacity-65">or click to browse PDF, DOCX, PPTX, ZIP (Max 25MB)</p>
+            <p id="selectedFileLabel" class="text-xs font-semibold pt-1 hidden"></p>
+          </div>
+
+          <button type="button" id="publishResourceBtn" class="btn-oneui-primary w-full py-3 text-sm cursor-pointer">
+            Upload &amp; Share Resource
+          </button>
+        </div>
+
+        <!-- Right 7 Cols: Shared Resource Feed -->
+        <div class="lg:col-span-7 space-y-3.5" id="resourceFeedContainer">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: TODAY'S CLASS ROUTINE & NEXT CLASS MARQUEE TICKER
+         ====================================================================== -->
+    <section id="routine" class="oneui-card p-6 sm:p-9 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-5"
+           style="border-color: var(--border-hairline);">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest opacity-60">Section 03 • Live Schedule</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">Today's Class Routine</h2>
+          <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">
+            Completed periods are automatically marked with a high-contrast finished state.
+          </p>
+        </div>
+
+        <!-- Time Simulation Control so user can inspect Completed vs Active/Upcoming states anytime -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold opacity-70">Simulate Clock:</span>
+          <select id="routineTimeSimulator"
+                  class="px-3.5 py-2 text-xs font-bold rounded-full border outline-none cursor-pointer"
+                  style="background-color: var(--bg-subtle); border-color: var(--border-hairline); color: var(--text-primary);">
+            <option value="11:15">11:15 AM (2 Classes Completed)</option>
+            <option value="09:15">09:15 AM (Morning Start)</option>
+            <option value="14:15">02:15 PM (Afternoon Session)</option>
+            <option value="17:00">05:00 PM (All Classes Finished)</option>
+            <option value="live">Use Real System Time</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- NEXT CLASS MARQUEE TICKER -->
+      <div class="rounded-2xl border px-4 py-3 flex items-center gap-3 overflow-hidden"
+           style="background-color: var(--accent-solid); color: var(--accent-solid-text); border-color: var(--accent-solid);">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shrink-0"
+              style="background-color: var(--accent-solid-text); color: var(--accent-solid);">
+          Next Class
+        </span>
+        <marquee id="nextClassMarquee" behavior="scroll" direction="left" scrollamount="5" class="text-xs sm:text-sm font-semibold tracking-wide">
+          Loading upcoming class schedule...
+        </marquee>
+      </div>
+
+      <!-- Routine Cards Grid -->
+      <div id="routineGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: DATE-WISE RECORDED CLASS VIDEO PLAYLIST
+         ====================================================================== -->
+    <section id="videos" class="oneui-card p-6 sm:p-9 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b pb-5"
+           style="border-color: var(--border-hairline);">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest opacity-60">Section 04 • Lecture Archive</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">Recorded Class Playlist</h2>
+          <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">
+            Missed a class? Filter recorded lectures by date or topic and watch directly in the One UI theater player.
+          </p>
+        </div>
+
+        <!-- Date & Keyword Search Filter for Videos -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs opacity-50"></i>
+            <input
+              type="text"
+              id="videoSearchInput"
+              placeholder="Search topic or teacher..."
+              class="pl-9 pr-4 py-2 text-xs sm:text-sm rounded-full border outline-none"
+              style="background-color: var(--bg-subtle); border-color: var(--border-hairline); color: var(--text-primary);"
+            />
+          </div>
+          <input
+            type="date"
+            id="videoDateFilter"
+            aria-label="Filter recorded videos by date"
+            class="px-3.5 py-2 text-xs sm:text-sm rounded-full border outline-none cursor-pointer"
+            style="background-color: var(--bg-subtle); border-color: var(--border-hairline); color: var(--text-primary);"
+          />
+          <button type="button" id="resetVideoFilterBtn" class="btn-oneui-secondary px-3.5 py-2 text-xs cursor-pointer">
+            All Dates
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left 7 Cols: Active Video Stage -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="relative aspect-video rounded-2xl overflow-hidden border bg-zinc-950 flex items-center justify-center group"
+               style="border-color: var(--border-hairline);">
+            <!-- Interactive Monochrome Lecture Canvas / Video Simulation -->
+            <img
+              id="activeVideoThumbnail"
+              src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80"
+              onerror="this.src='https://placehold.co/800x450/111111/ffffff?text=Lecture+Video+Player'"
+              alt="Lecture Preview"
+              class="w-full h-full object-cover grayscale opacity-55 transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+
+            <!-- Play / Pause Overlay Button -->
+            <button type="button" id="videoPlayToggleBtn"
+                    class="relative z-10 w-16 h-16 rounded-full bg-white text-black flex items-center justify-center shadow-2xl transition-transform hover:scale-110 cursor-pointer">
+              <i id="videoPlayIcon" class="fa-solid fa-play text-xl ml-1"></i>
+            </button>
+
+            <!-- Bottom Player Bar -->
+            <div class="absolute bottom-0 inset-x-0 p-4 sm:p-5 text-white space-y-2">
+              <div class="flex items-center justify-between text-xs opacity-85">
+                <span id="activeVideoStatus">READY TO PLAY</span>
+                <span id="activeVideoDuration">48:20</span>
+              </div>
+              <div class="w-full h-1.5 bg-white/25 rounded-full overflow-hidden">
+                <div id="videoProgressBar" class="w-1/3 h-full bg-white rounded-full transition-all duration-300"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="oneui-subcard p-5 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="activeVideoDateBadge" class="text-xs font-bold px-3 py-1 rounded-full"
+                    style="background-color: var(--accent-solid); color: var(--accent-solid-text);">
+                2026-11-26
+              </span>
+              <span id="activeVideoInstructor" class="text-xs font-semibold opacity-75">Dr. Tariq Rahman</span>
+            </div>
+            <h3 id="activeVideoTitle" class="font-display text-lg sm:text-xl font-bold pt-1">
+              Quantum Mechanics &amp; Wave-Particle Duality — Lecture 14
+            </h3>
+            <p id="activeVideoDesc" class="text-xs sm:text-sm" style="color: var(--text-secondary);">
+              Complete derivation of Schrödinger's time-independent equation with worked board examples and exam Q&amp;A.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Date-Wise Playlist Items -->
+        <div class="lg:col-span-5 space-y-3 max-h-[470px] overflow-y-auto pr-1" id="videoPlaylistContainer">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: CLASS COURSE PRICING & ENROLLMENT PLANS
+         ====================================================================== -->
+    <section id="courses" class="space-y-6">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-bold uppercase tracking-widest opacity-60">Section 05 • Academic Programs</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold">Transparent Course Tuition</h2>
+        <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">
+          Choose the academic track tailored to your grade level. All plans include full access to live classes, daily attendance analytics, and cloud resources.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Plan 1 -->
+        <div class="oneui-card oneui-card-interactive p-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full"
+                    style="background-color: var(--bg-subtle);">Foundation</span>
+              <span class="text-xs font-semibold opacity-65">Grades 6 – 8</span>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-bold">Junior Scholar Track</h3>
+              <div class="mt-3 flex items-baseline gap-1">
+                <span class="font-display text-4xl font-extrabold">$39</span>
+                <span class="text-xs opacity-65">/ month</span>
+              </div>
+            </div>
+            <ul class="space-y-2.5 text-xs sm:text-sm pt-2" style="color: var(--text-secondary);">
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-xs"></i> Core Mathematics, Science &amp; English</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-xs"></i> Daily Digital Attendance Reports</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-xs"></i> Downloadable Weekly Lecture Notes</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-xs"></i> Recorded Class Archive Access</li>
+            </ul>
+          </div>
+          <button type="button" data-plan="Junior Scholar Track ($39/mo)" class="enroll-plan-btn btn-oneui-secondary w-full py-3 text-sm cursor-pointer">
+            Enroll in Foundation
+          </button>
+        </div>
+
+        <!-- Plan 2 (Featured Monochrome Inverted Card) -->
+        <div class="oneui-card oneui-card-interactive p-7 flex flex-col justify-between space-y-6 relative border-2"
+             style="border-color: var(--text-primary);">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full"
+                    style="background-color: var(--accent-solid); color: var(--accent-solid-text);">Most Popular</span>
+              <span class="text-xs font-semibold opacity-75">Grades 9 – 10</span>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-bold">Secondary Honors Track</h3>
+              <div class="mt-3 flex items-baseline gap-1">
+                <span class="font-display text-4xl font-extrabold">$59</span>
+                <span class="text-xs opacity-65">/ month</span>
+              </div>
+            </div>
+            <ul class="space-y-2.5 text-xs sm:text-sm pt-2" style="color: var(--text-secondary);">
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-xs"></i> Full STEM + Humanities Live Classes</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-xs"></i> Priority Teacher Q&amp;A &amp; Lab Guides</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-xs"></i> Unlimited HD Video Replay &amp; Notes</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-xs"></i> Bi-weekly Board Mock Assessments</li>
+            </ul>
+          </div>
+          <button type="button" data-plan="Secondary Honors Track ($59/mo)" class="enroll-plan-btn btn-oneui-primary w-full py-3 text-sm cursor-pointer">
+            Enroll in Honors
+          </button>
+        </div>
+
+        <!-- Plan 3 -->
+        <div class="oneui-card oneui-card-interactive p-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full"
+                    style="background-color: var(--bg-subtle);">College Prep</span>
+              <span class="text-xs font-semibold opacity-65">Grades 11 – 12</span>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-bold">Higher Secondary Mastery</h3>
+              <div class="mt-3 flex items-baseline gap-1">
+                <span class="font-display text-4xl font-extrabold">$79</span>
+                <span class="text-xs opacity-65">/ month</span>
+              </div>
+            </div>
+            <ul class="space-y-2.5 text-xs sm:text-sm pt-2" style="color: var(--text-secondary);">
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-xs"></i> Advanced Physics, Calculus &amp; CS</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-xs"></i> 1-on-1 Faculty Mentorship Sessions</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-xs"></i> University Admission Prep Vault</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-xs"></i> Full Cloud Resource &amp; Video Suite</li>
+            </ul>
+          </div>
+          <button type="button" data-plan="Higher Secondary Mastery ($79/mo)" class="enroll-plan-btn btn-oneui-secondary w-full py-3 text-sm cursor-pointer">
+            Enroll in Mastery
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       COMPREHENSIVE ONE UI FOOTER
+       ======================================================================== -->
+  <footer class="mt-14 border-t" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 items-start">
+        <!-- 1. About the School (5 Cols) -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center"
+                 style="background-color: var(--accent-solid); color: var(--accent-solid-text);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M6 10.5v5.5c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-5.5"/>
+              </svg>
+            </div>
+            <span class="font-display font-extrabold text-lg">Apex International Academy</span>
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Apex International Academy is a premier science and liberal arts institution dedicated to disciplined scholarship, transparent academic tracking, and accessible digital learning for every student.
+          </p>
+        </div>
+
+        <!-- 2 & 3. Total Enrolled Students & National Position Ranking (4 Cols) -->
+        <div class="lg:col-span-4 grid grid-cols-2 gap-3.5">
+          <div class="oneui-subcard p-4">
+            <span class="text-[11px] font-bold uppercase tracking-wider opacity-60 block">Active Students</span>
+            <span class="font-display text-2xl sm:text-3xl font-extrabold mt-1 block">2,480+</span>
+            <span class="text-[11px] opacity-70 mt-0.5 block">Enrolled Learners</span>
+          </div>
+          <div class="oneui-subcard p-4">
+            <span class="text-[11px] font-bold uppercase tracking-wider opacity-60 block">School Ranking</span>
+            <span class="font-display text-2xl sm:text-3xl font-extrabold mt-1 block">#02</span>
+            <span class="text-[11px] opacity-70 mt-0.5 block">National Board Merit</span>
+          </div>
+        </div>
+
+        <!-- 4 & 5. Contact Links + Light/Dark Mode Toggle (3 Cols) -->
+        <div class="lg:col-span-3 space-y-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider opacity-60 block mb-2.5">Contact Us</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="mailto:admissions@apexacademy.edu" aria-label="Email"
+                 class="w-10 h-10 rounded-full border flex items-center justify-center transition-transform hover:scale-105"
+                 style="background-color: var(--bg-subtle); border-color: var(--border-hairline);">
+                <i class="fa-solid fa-envelope text-sm"></i>
+              </a>
+              <a href="#facebook" aria-label="Facebook"
+                 class="w-10 h-10 rounded-full border flex items-center justify-center transition-transform hover:scale-105"
+                 style="background-color: var(--bg-subtle); border-color: var(--border-hairline);">
+                <i class="fa-brands fa-facebook-f text-sm"></i>
+              </a>
+              <a href="#instagram" aria-label="Instagram"
+                 class="w-10 h-10 rounded-full border flex items-center justify-center transition-transform hover:scale-105"
+                 style="background-color: var(--bg-subtle); border-color: var(--border-hairline);">
+                <i class="fa-brands fa-instagram text-sm"></i>
+              </a>
+              <a href="#linkedin" aria-label="LinkedIn"
+                 class="w-10 h-10 rounded-full border flex items-center justify-center transition-transform hover:scale-105"
+                 style="background-color: var(--bg-subtle); border-color: var(--border-hairline);">
+                <i class="fa-brands fa-linkedin-in text-sm"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- One UI Light / Dark Mode Toggle Switch -->
+          <div class="pt-1">
+            <button
+              type="button"
+              id="themeToggleBtn"
+              class="w-full px-4 py-2.5 rounded-full border flex items-center justify-between text-xs font-bold cursor-pointer transition-all"
+              style="background-color: var(--bg-subtle); border-color: var(--border-hairline);">
+              <span class="flex items-center gap-2">
+                <i id="themeIcon" class="fa-solid fa-moon"></i>
+                <span id="themeLabel">Switch to Dark Mode</span>
+              </span>
+              <span class="px-2 py-0.5 rounded-full text-[10px]"
+                    style="background-color: var(--accent-solid); color: var(--accent-solid-text);">
+                ONE UI
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Notice -->
+      <div class="pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-xs opacity-70"
+           style="border-color: var(--border-hairline);">
+        <p>&copy; 2026 <strong>Apex International Academy</strong>. All rights reserved.</p>
+        <p>Designed with Samsung One UI Monochrome Principles</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Non-blocking One UI Toast Notification -->
+  <div id="toastBanner"
+       class="fixed bottom-5 right-5 z-50 max-w-sm px-5 py-3.5 rounded-2xl border shadow-2xl flex items-center gap-3 translate-y-24 opacity-0 pointer-events-none"
+       style="background-color: var(--accent-solid); color: var(--accent-solid-text); border-color: var(--border-hairline);">
+    <i class="fa-solid fa-circle-info text-sm"></i>
+    <span id="toastMessage" class="text-xs sm:text-sm font-semibold">Notification</span>
+  </div>
+
+  <!-- ========================================================================
+       INTERACTIVE APPLICATION LOGIC (VANILLA ES6+)
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ----------------------------------------------------------------------
+         1. HELPER: NON-BLOCKING ONE UI TOAST
+         ---------------------------------------------------------------------- */
+      const toastBanner = document.getElementById('toastBanner');
+      const toastMessage = document.getElementById('toastMessage');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBanner.classList.remove('translate-y-24', 'opacity-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.add('translate-y-24', 'opacity-0');
+        }, 3400);
+      }
+
+      /* ----------------------------------------------------------------------
+         2. THEME TOGGLE (LIGHT MODE / AMOLED DARK MODE)
+         ---------------------------------------------------------------------- */
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+
+      function applyTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        localStorage.setItem('apex_theme', theme);
+        if (theme === 'dark') {
+          themeIcon.className = 'fa-solid fa-sun';
+          themeLabel.textContent = 'Switch to Light Mode';
+        } else {
+          themeIcon.className = 'fa-solid fa-moon';
+          themeLabel.textContent = 'Switch to Dark Mode';
+        }
+      }
+
+      const savedTheme = localStorage.getItem('apex_theme') || 'light';
+      applyTheme(savedTheme);
+
+      themeToggleBtn.addEventListener('click', () => {
+        const nextTheme = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyTheme(nextTheme);
+        showToast(`Theme switched to ${nextTheme === 'dark' ? 'AMOLED Dark' : 'Crisp Light'} Mode`);
+      });
+
+      /* ----------------------------------------------------------------------
+         3. NAVBAR: MOBILE MENU & SCHOOL ACTIVE STATUS (ON / OFF)
+         ---------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileNavDrawer.classList.toggle('hidden');
+      });
+
+      const schoolStatusToggle = document.getElementById('schoolStatusToggle');
+      const statusDot = document.getElementById('statusDot');
+      const statusText = document.getElementById('statusText');
+      let isSchoolOpen = true;
+
+      schoolStatusToggle.addEventListener('click', () => {
+        isSchoolOpen = !isSchoolOpen;
+        if (isSchoolOpen) {
+          statusText.textContent = 'School ON';
+          statusDot.classList.add('animate-pulse');
+          statusDot.style.opacity = '1';
+          showToast('Campus Status: School is now OPEN (ON)');
+        } else {
+          statusText.textContent = 'School OFF';
+          statusDot.classList.remove('animate-pulse');
+          statusDot.style.opacity = '0.35';
+          showToast('Campus Status: School is now CLOSED (OFF)');
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         4. SECTION 1: TEACHER LOGIN & DATE-LOCKED ATTENDANCE REGISTER
+         ---------------------------------------------------------------------- */
+      const studentsData = [
+        { sl: 1, name: 'Ayaan Mahmud', roll: '101', status: 'present' },
+        { sl: 2, name: 'Zara Tasnim', roll: '102', status: 'present' },
+        { sl: 3, name: 'Rafiul Islam', roll: '103', status: 'absent' },
+        { sl: 4, name: 'Nusrat Jahan', roll: '104', status: 'present' },
+        { sl: 5, name: 'Tahmid Hasan', roll: '105', status: 'present' },
+        { sl: 6, name: 'Maliha Chowdhury', roll: '106', status: 'present' },
+        { sl: 7, name: 'Samin Yasar', roll: '107', status: 'absent' },
+        { sl: 8, name: 'Farhan Sadik', roll: '108', status: 'present' },
+      ];
+
+      // Get local YYYY-MM-DD string accurately
+      function getTodayISO() {
+        const now = new Date();
+        const offset = now.getTimezoneOffset() * 60000;
+        return new Date(now.getTime() - offset).toISOString().split('T')[0];
+      }
+
+      const todayISO = getTodayISO();
+      const attendanceDatePicker = document.getElementById('attendanceDatePicker');
+      const resetTodayDateBtn = document.getElementById('resetTodayDateBtn');
+      const dateLockAlert = document.getElementById('dateLockAlert');
+      const todayReadableLabel = document.getElementById('todayReadableLabel');
+
+      attendanceDatePicker.value = todayISO;
+      todayReadableLabel.textContent = todayISO;
+
+      let isTeacherLoggedIn = false;
+
+      const teacherLoginContainer = document.getElementById('teacherLoginContainer');
+      const attendanceSheetContainer = document.getElementById('attendanceSheetContainer');
+      const teacherLoginForm = document.getElementById('teacherLoginForm');
+      const attendanceTableBody = document.getElementById('attendanceTableBody');
+      const submitAttendanceBtn = document.getElementById('submitAttendanceBtn');
+      const markAllPresentBtn = document.getElementById('markAllPresentBtn');
+      const teacherLogoutBtn = document.getElementById('teacherLogoutBtn');
+
+      function isSelectedDateToday() {
+        return attendanceDatePicker.value === todayISO;
+      }
+
+      function updateAttendanceCounts() {
+        const present = studentsData.filter(s => s.status === 'present').length;
+        const absent = studentsData.length - present;
+        document.getElementById('totalStudentsCount').textContent = studentsData.length;
+        document.getElementById('presentStudentsCount').textContent = present;
+        document.getElementById('absentStudentsCount').textContent = absent;
+      }
+
+      function renderAttendanceTable() {
+        const editable = isSelectedDateToday();
+
+        // Show or hide the strict date lock alert banner
+        if (!editable) {
+          dateLockAlert.classList.remove('hidden');
+        } else {
+          dateLockAlert.classList.add('hidden');
+        }
+
+        submitAttendanceBtn.disabled = !editable;
+        markAllPresentBtn.disabled = !editable;
+
+        attendanceTableBody.innerHTML = studentsData.map((student, idx) => `
+          <tr class="transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.02]">
+            <td class="py-3.5 px-4 font-semibold opacity-75">0${student.sl}</td>
+            <td class="py-3.5 px-4 font-bold">${student.name}</td>
+            <td class="py-3.5 px-4 font-mono text-xs">${student.roll}</td>
+            <td class="py-3.5 px-4 text-center">
+              <label class="inline-flex items-center justify-center p-2 cursor-pointer">
+                <input
+                  type="radio"
+                  name="att_${student.roll}"
+                  value="present"
+                  class="oneui-radio att-radio"
+                  data-index="${idx}"
+                  ${student.status === 'present' ? 'checked' : ''}
+                  ${!editable ? 'disabled' : ''}
+                  aria-label="Mark ${student.name} Present"
+                />
+              </label>
+            </td>
+            <td class="py-3.5 px-4 text-center">
+              <label class="inline-flex items-center justify-center p-2 cursor-pointer">
+                <input
+                  type="radio"
+                  name="att_${student.roll}"
+                  value="absent"
+                  class="oneui-radio att-radio"
+                  data-index="${idx}"
+                  ${student.status === 'absent' ? 'checked' : ''}
+                  ${!editable ? 'disabled' : ''}
+                  aria-label="Mark ${student.name} Absent"
+                />
+              </label>
+            </td>
+          </tr>
+        `).join('');
+
+        // Attach radio listeners
+        document.querySelectorAll('.att-radio').forEach(radio => {
+          radio.addEventListener('change', (e) => {
+            if (!isSelectedDateToday()) {
+              showToast('Locked: Past or future dates cannot be modified.');
+              renderAttendanceTable();
+              return;
+            }
+            const index = Number(e.target.dataset.index);
+            studentsData[index].status = e.target.value;
+            updateAttendanceCounts();
+          });
+        });
+
+        updateAttendanceCounts();
+      }
+
+      // Teacher Login Submit
+      teacherLoginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const phone = document.getElementById('teacherPhone').value.trim();
+        const email = document.getElementById('teacherEmail').value.trim();
+
+        if (!phone || !email) {
+          showToast('Please enter both phone number and email.');
+          return;
+        }
+
+        isTeacherLoggedIn = true;
+        teacherLoginContainer.classList.add('hidden');
+        attendanceSheetContainer.classList.remove('hidden');
+
+        // Update teacher meta & navbar account badge
+        const teacherDisplayName = email.split('@')[0].replace('.', ' ').replace(/\b\w/g, c => c.toUpperCase());
+        document.getElementById('loggedInTeacherName').textContent = teacherDisplayName;
+        document.getElementById('loggedInTeacherMeta').textContent = `${email} • ${phone}`;
+        document.getElementById('navAccountName').textContent = teacherDisplayName;
+        document.getElementById('navAccountRole').textContent = 'Teacher';
+        document.getElementById('navProfileImg').src = 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120&q=80';
+
+        renderAttendanceTable();
+        showToast('Teacher verified. Attendance register unlocked.');
+      });
+
+      teacherLogoutBtn.addEventListener('click', () => {
+        isTeacherLoggedIn = false;
+        attendanceSheetContainer.classList.add('hidden');
+        teacherLoginContainer.classList.remove('hidden');
+        document.getElementById('navAccountName').textContent = 'Student Guest';
+        document.getElementById('navAccountRole').textContent = 'Account';
+        document.getElementById('navProfileImg').src = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80';
+        showToast('Logged out of Teacher Attendance Portal.');
+      });
+
+      attendanceDatePicker.addEventListener('change', () => {
+        if (!isSelectedDateToday()) {
+          dateLockAlert.classList.remove('hidden');
+          showToast('Warning: Attendance cannot be edited for dates other than today.');
+        } else {
+          dateLockAlert.classList.add('hidden');
+        }
+        if (isTeacherLoggedIn) {
+          renderAttendanceTable();
+        }
+      });
+
+      resetTodayDateBtn.addEventListener('click', () => {
+        attendanceDatePicker.value = todayISO;
+        dateLockAlert.classList.add('hidden');
+        if (isTeacherLoggedIn) {
+          renderAttendanceTable();
+        }
+        showToast(`Register reset to today (${todayISO}).`);
+      });
+
+      markAllPresentBtn.addEventListener('click', () => {
+        if (!isSelectedDateToday()) return;
+        studentsData.forEach(s => s.status = 'present');
+        renderAttendanceTable();
+        showToast('All students marked Present for today.');
+      });
+
+      submitAttendanceBtn.addEventListener('click', () => {
+        if (!isSelectedDateToday()) {
+          showToast('Error: Cannot submit attendance for a past/future date.');
+          return;
+        }
+        const presentCount = studentsData.filter(s => s.status === 'present').length;
+        showToast(`Success! Today's attendance (${presentCount}/${studentsData.length} Present) saved.`);
+      });
+
+      /* ----------------------------------------------------------------------
+         5. SECTION 2: DRAG & DROP RESOURCE SHARING HUB
+         ---------------------------------------------------------------------- */
+      const sharedResources = [
+        {
+          id: 'res-1',
+          title: 'Quantum Mechanics Formula & Derivation Handbook.pdf',
+          subject: 'Physics XII',
+          size: '3.4 MB',
+          role: 'teacher',
+          uploader: 'Dr. Tariq Rahman',
+          avatar: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120&q=80',
+          time: 'Today, 09:40 AM'
+        },
+        {
+          id: 'res-2',
+          title: 'Calculus Integration Practice Worksheet (Solved).pdf',
+          subject: 'Higher Math',
+          size: '1.8 MB',
+          role: 'teacher',
+          uploader: 'Prof. Nadia Chowdhury',
+          avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80',
+          time: 'Today, 08:15 AM'
+        },
+        {
+          id: 'res-3',
+          title: 'Organic Chemistry Reaction Flowchart Summary.docx',
+          subject: 'Chemistry',
+          size: '940 KB',
+          role: 'student',
+          uploader: 'Ayaan Mahmud (Roll 101)',
+          avatar: '',
+          time: 'Yesterday'
+        },
+        {
+          id: 'res-4',
+          title: 'Data Structures & Graph Traversal Lab Notes.zip',
+          subject: 'Computer Science',
+          size: '5.1 MB',
+          role: 'teacher',
+          uploader: 'Engr. Kamrul Hasan',
+          avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80',
+          time: '2 days ago'
+        }
+      ];
+
+      let selectedUploadRole = 'teacher';
+      let pendingFile = null;
+
+      const roleTeacherBtn = document.getElementById('roleTeacherBtn');
+      const roleStudentBtn = document.getElementById('roleStudentBtn');
+      const uploaderNameInput = document.getElementById('uploaderNameInput');
+      const resourceSubjectInput = document.getElementById('resourceSubjectInput');
+      const resourceDropzone = document.getElementById('resourceDropzone');
+      const resourceFileInput = document.getElementById('resourceFileInput');
+      const selectedFileLabel = document.getElementById('selectedFileLabel');
+      const publishResourceBtn = document.getElementById('publishResourceBtn');
+      const resourceFeedContainer = document.getElementById('resourceFeedContainer');
+      const resourceTotalBadge = document.getElementById('resourceTotalBadge');
+
+      function setUploadRole(role) {
+        selectedUploadRole = role;
+        if (role === 'teacher') {
+          roleTeacherBtn.style.backgroundColor = 'var(--accent-solid)';
+          roleTeacherBtn.style.color = 'var(--accent-solid-text)';
+          roleTeacherBtn.classList.remove('opacity-70');
+
+          roleStudentBtn.style.backgroundColor = 'transparent';
+          roleStudentBtn.style.color = 'var(--text-primary)';
+          roleStudentBtn.classList.add('opacity-70');
+          uploaderNameInput.value = 'Prof. Nadia Chowdhury';
+        } else {
+          roleStudentBtn.style.backgroundColor = 'var(--accent-solid)';
+          roleStudentBtn.style.color = 'var(--accent-solid-text)';
+          roleStudentBtn.classList.remove('opacity-70');
+
+          roleTeacherBtn.style.backgroundColor = 'transparent';
+          roleTeacherBtn.style.color = 'var(--text-primary)';
+          roleTeacherBtn.classList.add('opacity-70');
+          uploaderNameInput.value = 'Zara Tasnim (Roll 102)';
+        }
+      }
+
+      roleTeacherBtn.addEventListener('click', () => setUploadRole('teacher'));
+      roleStudentBtn.addEventListener('click', () => setUploadRole('student'));
+
+      // Drag & Drop handlers
+      resourceDropzone.addEventListener('click', () => resourceFileInput.click());
+
+      ['dragenter', 'dragover'].forEach(evtName => {
+        resourceDropzone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          resourceDropzone.classList.add('dropzone-active');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach(evtName => {
+        resourceDropzone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          resourceDropzone.classList.remove('dropzone-active');
+        });
+      });
+
+      resourceDropzone.addEventListener('drop', (e) => {
+        const files = e.dataTransfer.files;
+        if (files && files.length > 0) {
+          handleFileSelected(files[0]);
+        }
+      });
+
+      resourceFileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files.length > 0) {
+          handleFileSelected(e.target.files[0]);
+        }
+      });
+
+      function handleFileSelected(file) {
+        pendingFile = file;
+        const sizeKB = (file.size / 1024).toFixed(1);
+        const readableSize = sizeKB > 1024 ? `${(sizeKB / 1024).toFixed(2)} MB` : `${sizeKB} KB`;
+        selectedFileLabel.textContent = `Selected: ${file.name} (${readableSize})`;
+        selectedFileLabel.classList.remove('hidden');
+      }
+
+      function renderResources() {
+        resourceTotalBadge.textContent = `${sharedResources.length} Shared Files`;
+
+        resourceFeedContainer.innerHTML = sharedResources.map(item => {
+          const isTeacher = item.role === 'teacher';
+          return `
+            <article id="${item.id}" class="oneui-subcard p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 border"
+                     style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+                  <i class="fa-regular fa-file-lines text-lg"></i>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border"
+                          style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+                      ${item.subject}
+                    </span>
+                    <span class="text-[11px] opacity-60">${item.size} • ${item.time}</span>
+                  </div>
+
+                  <h4 class="font-display text-sm sm:text-base font-bold leading-snug">
+                    ${item.title}
+                  </h4>
+
+                  <!-- Clear Visual Distinction: Teacher with Profile Photo vs Student -->
+                  ${isTeacher ? `
+                    <div class="inline-flex items-center gap-2 pt-0.5 px-2.5 py-1 rounded-full"
+                         style="background-color: var(--accent-solid); color: var(--accent-solid-text);">
+                      <img
+                        src="${item.avatar}"
+                        onerror="this.src='https://placehold.co/60x60/111111/ffffff?text=T'"
+                        alt="${item.uploader}"
+                        class="w-5 h-5 rounded-full object-cover grayscale border border-white/40"
+                      />
+                      <span class="text-[11px] font-bold">${item.uploader}</span>
+                      <span class="text-[9px] uppercase tracking-wider px-1.5 py-0.2 rounded-full bg-white/20">
+                        Teacher
+                      </span>
+                    </div>
+                  ` : `
+                    <div class="inline-flex items-center gap-1.5 pt-0.5 px-2.5 py-1 rounded-full border text-[11px] font-semibold"
+                         style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+                      <i class="fa-solid fa-user-graduate text-[10px] opacity-70"></i>
+                      <span>${item.uploader}</span>
+                      <span class="opacity-60">• Student</span>
+                    </div>
+                  `}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="window.downloadResourceDemo('${item.title.replace(/'/g, "\\'")}')"
+                class="btn-oneui-secondary px-4 py-2 text-xs shrink-0 self-start sm:self-center cursor-pointer">
+                <i class="fa-solid fa-download mr-1.5"></i>Download
+              </button>
+            </article>
+          `;
+        }).join('');
+      }
+
+      window.downloadResourceDemo = (filename) => {
+        showToast(`Downloading "${filename}"...`);
+      };
+
+      publishResourceBtn.addEventListener('click', () => {
+        const uploader = uploaderNameInput.value.trim() || (selectedUploadRole === 'teacher' ? 'Faculty Member' : 'Student');
+        const subject = resourceSubjectInput.value.trim() || 'General Studies';
+        const fileName = pendingFile ? pendingFile.name : `${subject.replace(/\s+/g, '_')}_Lecture_Notes.pdf`;
+        const fileSize = pendingFile
+          ? (pendingFile.size > 1048576 ? `${(pendingFile.size / 1048576).toFixed(2)} MB` : `${Math.max(12, (pendingFile.size / 1024).toFixed(0))} KB`)
+          : '1.4 MB';
+
+        sharedResources.unshift({
+          id: `res-${Date.now()}`,
+          title: fileName,
+          subject: subject,
+          size: fileSize,
+          role: selectedUploadRole,
+          uploader: uploader,
+          avatar: selectedUploadRole === 'teacher'
+            ? 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80'
+            : '',
+          time: 'Just now'
+        });
+
+        pendingFile = null;
+        resourceFileInput.value = '';
+        resourceSubjectInput.value = '';
+        selectedFileLabel.classList.add('hidden');
+        renderResources();
+        showToast(`Resource shared as ${selectedUploadRole.toUpperCase()}!`);
+      });
+
+      renderResources();
+
+      /* ----------------------------------------------------------------------
+         6. SECTION 3: TODAY'S CLASS ROUTINE & NEXT CLASS MARQUEE
+         ---------------------------------------------------------------------- */
+      const todaysClasses = [
+        {
+          id: 'cls-1',
+          period: 'Period 01',
+          subject: 'Higher Physics (Quantum Optics)',
+          teacher: 'Dr. Tariq Rahman',
+          room: 'Lab 302',
+          start: '08:30',
+          end: '09:30'
+        },
+        {
+          id: 'cls-2',
+          period: 'Period 02',
+          subject: 'Differential & Integral Calculus',
+          teacher: 'Prof. Nadia Chowdhury',
+          room: 'Room 104',
+          start: '09:45',
+          end: '10:45'
+        },
+        {
+          id: 'cls-3',
+          period: 'Period 03',
+          subject: 'Computer Science & Algorithms',
+          teacher: 'Engr. Kamrul Hasan',
+          room: 'IT Suite 01',
+          start: '11:00',
+          end: '12:00'
+        },
+        {
+          id: 'cls-4',
+          period: 'Period 04',
+          subject: 'Organic & Physical Chemistry',
+          teacher: 'Dr. Farhana Yasmin',
+          room: 'Chem Lab 2',
+          start: '12:30',
+          end: '13:30'
+        },
+        {
+          id: 'cls-5',
+          period: 'Period 05',
+          subject: 'Academic English & Rhetoric',
+          teacher: 'Ms. Sabina Karim',
+          room: 'Hall B',
+          start: '14:00',
+          end: '15:00'
+        },
+        {
+          id: 'cls-6',
+          period: 'Period 06',
+          subject: 'Applied Statistics & Probability',
+          teacher: 'Mr. Mahbub Alam',
+          room: 'Room 208',
+          start: '15:15',
+          end: '16:15'
+        }
+      ];
+
+      const routineTimeSimulator = document.getElementById('routineTimeSimulator');
+      const routineGridContainer = document.getElementById('routineGridContainer');
+      const nextClassMarquee = document.getElementById('nextClassMarquee');
+
+      function timeToMinutes(hhmm) {
+        const [h, m] = hhmm.split(':').map(Number);
+        return h * 60 + m;
+      }
+
+      function format12Hour(hhmm) {
+        const [h, m] = hhmm.split(':').map(Number);
+        const suffix = h >= 12 ? 'PM' : 'AM';
+        const hour12 = ((h + 11) % 12) + 1;
+        return `${String(hour12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${suffix}`;
+      }
+
+      function getSimulatedMinutes() {
+        const val = routineTimeSimulator.value;
+        if (val === 'live') {
+          const now = new Date();
+          return now.getHours() * 60 + now.getMinutes();
+        }
+        return timeToMinutes(val);
+      }
+
+      function renderRoutine() {
+        const currentMins = getSimulatedMinutes();
+        let nextClassObj = null;
+
+        routineGridContainer.innerHTML = todaysClasses.map(cls => {
+          const startMins = timeToMinutes(cls.start);
+          const endMins = timeToMinutes(cls.end);
+
+          let state = 'upcoming'; // 'completed' | 'ongoing' | 'upcoming'
+          if (currentMins >= endMins) {
+            state = 'completed';
+          } else if (currentMins >= startMins && currentMins < endMins) {
+            state = 'ongoing';
+          } else {
+            state = 'upcoming';
+            if (!nextClassObj) {
+              nextClassObj = cls;
+            }
+          }
+
+          const isCompleted = state === 'completed';
+          const isOngoing = state === 'ongoing';
+
+          return `
+            <div id="${cls.id}"
+                 class="oneui-subcard p-5 flex flex-col justify-between gap-4 transition-all ${isCompleted ? 'routine-completed' : ''} ${isOngoing ? 'ring-2 ring-zinc-900 dark:ring-white' : ''}">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider opacity-65">${cls.period}</span>
+                  ${isCompleted ? `
+                    <span class="status-pill text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full flex items-center gap-1">
+                      <i class="fa-solid fa-check-double"></i> Class Completed
+                    </span>
+                  ` : isOngoing ? `
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full flex items-center gap-1.5"
+                          style="background-color: var(--accent-solid); color: var(--accent-solid-text);">
+                      <span class="w-1.5 h-1.5 rounded-full bg-current animate-ping"></span> Live Now
+                    </span>
+                  ` : `
+                    <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border"
+                          style="border-color: var(--border-hairline);">
+                      Upcoming
+                    </span>
+                  `}
+                </div>
+
+                <h3 class="font-display text-base sm:text-lg font-bold leading-snug ${isCompleted ? 'line-through opacity-75' : ''}">
+                  ${cls.subject}
+                </h3>
+              </div>
+
+              <div class="pt-3 border-t flex items-center justify-between text-xs"
+                   style="border-color: var(--border-hairline);">
+                <span class="font-semibold opacity-80">
+                  <i class="fa-regular fa-user mr-1"></i>${cls.teacher}
+                </span>
+                <span class="font-mono font-bold">
+                  ${format12Hour(cls.start)} – ${format12Hour(cls.end)}
+                </span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Update Marquee Announcement for Next Class
+        if (nextClassObj) {
+          nextClassMarquee.textContent = `UPCOMING NEXT CLASS: ${nextClassObj.subject} with ${nextClassObj.teacher} • Starts at ${format12Hour(nextClassObj.start)} in ${nextClassObj.room} — Please join 5 minutes early.`;
+        } else {
+          nextClassMarquee.textContent = `ALL SCHEDULED CLASSES FOR TODAY HAVE COMPLETED — Review today's recorded lectures and shared notes below!`;
+        }
+      }
+
+      routineTimeSimulator.addEventListener('change', renderRoutine);
+      renderRoutine();
+
+      /* ----------------------------------------------------------------------
+         7. SECTION 4: DATE-WISE RECORDED CLASS VIDEO PLAYLIST
+         ---------------------------------------------------------------------- */
+      const recordedVideos = [
+        {
+          id: 'vid-1',
+          date: todayISO,
+          subject: 'Physics XII',
+          title: 'Quantum Mechanics & Wave-Particle Duality — Lecture 14',
+          instructor: 'Dr. Tariq Rahman',
+          duration: '48:20',
+          thumbnail: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=80',
+          desc: "Complete derivation of Schrödinger's time-independent equation with worked board examples and exam Q&A."
+        },
+        {
+          id: 'vid-2',
+          date: todayISO,
+          subject: 'Higher Math',
+          title: 'Definite Integrals & Area Under Curves — Lecture 11',
+          instructor: 'Prof. Nadia Chowdhury',
+          duration: '52:10',
+          thumbnail: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1000&q=80',
+          desc: 'Step-by-step problem solving on Riemann sums, improper integrals, and board exam short techniques.'
+        },
+        {
+          id: 'vid-3',
+          date: '2026-11-25',
+          subject: 'Computer Science',
+          title: 'Graph Algorithms: Dijkstra & BFS Shortest Path — Lab 09',
+          instructor: 'Engr. Kamrul Hasan',
+          duration: '44:05',
+          thumbnail: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80',
+          desc: 'Live coding walkthrough of priority queues and weighted adjacency lists.'
+        },
+        {
+          id: 'vid-4',
+          date: '2026-11-24',
+          subject: 'Chemistry',
+          title: 'Stereochemistry & Optical Isomerism — Lecture 08',
+          instructor: 'Dr. Farhana Yasmin',
+          duration: '39:45',
+          thumbnail: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1000&q=80',
+          desc: 'Understanding chiral centers, enantiomers, and R/S configuration rules.'
+        }
+      ];
+
+      let activeVideoId = recordedVideos[0].id;
+      let isPlayingVideo = false;
+
+      const videoPlaylistContainer = document.getElementById('videoPlaylistContainer');
+      const videoSearchInput = document.getElementById('videoSearchInput');
+      const videoDateFilter = document.getElementById('videoDateFilter');
+      const resetVideoFilterBtn = document.getElementById('resetVideoFilterBtn');
+      const videoPlayToggleBtn = document.getElementById('videoPlayToggleBtn');
+      const videoPlayIcon = document.getElementById('videoPlayIcon');
+      const activeVideoStatus = document.getElementById('activeVideoStatus');
+      const videoProgressBar = document.getElementById('videoProgressBar');
+
+      function selectVideo(video) {
+        activeVideoId = video.id;
+        isPlayingVideo = true;
+        document.getElementById('activeVideoThumbnail').src = video.thumbnail;
+        document.getElementById('activeVideoDuration').textContent = video.duration;
+        document.getElementById('activeVideoDateBadge').textContent = `Date: ${video.date} • ${video.subject}`;
+        document.getElementById('activeVideoInstructor').textContent = video.instructor;
+        document.getElementById('activeVideoTitle').textContent = video.title;
+        document.getElementById('activeVideoDesc').textContent = video.desc;
+
+        videoPlayIcon.className = 'fa-solid fa-pause text-xl';
+        activeVideoStatus.textContent = 'PLAYING LECTURE';
+        videoProgressBar.style.width = '45%';
+        renderVideoPlaylist();
+      }
+
+      videoPlayToggleBtn.addEventListener('click', () => {
+        isPlayingVideo = !isPlayingVideo;
+        if (isPlayingVideo) {
+          videoPlayIcon.className = 'fa-solid fa-pause text-xl';
+          activeVideoStatus.textContent = 'PLAYING LECTURE';
+          videoProgressBar.style.width = '62%';
+        } else {
+          videoPlayIcon.className = 'fa-solid fa-play text-xl ml-1';
+          activeVideoStatus.textContent = 'PAUSED';
+        }
+      });
+
+      function renderVideoPlaylist() {
+        const keyword = videoSearchInput.value.trim().toLowerCase();
+        const dateFilter = videoDateFilter.value;
+
+        const filtered = recordedVideos.filter(v => {
+          const matchesKeyword = !keyword ||
+            v.title.toLowerCase().includes(keyword) ||
+            v.subject.toLowerCase().includes(keyword) ||
+            v.instructor.toLowerCase().includes(keyword);
+          const matchesDate = !dateFilter || v.date === dateFilter;
+          return matchesKeyword && matchesDate;
+        });
+
+        if (filtered.length === 0) {
+          videoPlaylistContainer.innerHTML = `
+            <div class="oneui-subcard p-6 text-center space-y-2">
+              <i class="fa-regular fa-folder-open text-2xl opacity-50"></i>
+              <p class="text-sm font-bold">No recorded classes found</p>
+              <p class="text-xs opacity-65">Try clearing the date filter or searching another subject.</p>
+            </div>
+          `;
+          return;
+        }
+
+        videoPlaylistContainer.innerHTML = filtered.map(v => {
+          const isCurrent = v.id === activeVideoId;
+          return `
+            <button
+              type="button"
+              data-vid="${v.id}"
+              class="video-item-btn w-full text-left oneui-subcard p-3.5 flex items-center gap-3.5 cursor-pointer transition-all ${isCurrent ? 'ring-2 ring-zinc-900 dark:ring-white' : 'hover:opacity-90'}">
+              <div class="relative w-24 h-16 rounded-xl overflow-hidden shrink-0 bg-zinc-900">
+                <img src="${v.thumbnail}" alt="${v.title}" class="w-full h-full object-cover grayscale" />
+                <span class="absolute bottom-1 right-1 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-black/80 text-white">
+                  ${v.duration}
+                </span>
+              </div>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center gap-2 text-[10px] font-bold opacity-70">
+                  <span><i class="fa-regular fa-calendar mr-1"></i>${v.date}</span>
+                  <span>•</span>
+                  <span>${v.subject}</span>
+                </div>
+                <p class="text-xs sm:text-sm font-bold truncate">${v.title}</p>
+                <p class="text-[11px] opacity-65 truncate">${v.instructor}</p>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.video-item-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const found = recordedVideos.find(item => item.id === btn.dataset.vid);
+            if (found) selectVideo(found);
+          });
+        });
+      }
+
+      videoSearchInput.addEventListener('input', renderVideoPlaylist);
+      videoDateFilter.addEventListener('change', renderVideoPlaylist);
+      resetVideoFilterBtn.addEventListener('click', () => {
+        videoSearchInput.value = '';
+        videoDateFilter.value = '';
+        renderVideoPlaylist();
+      });
+
+      renderVideoPlaylist();
+
+      /* ----------------------------------------------------------------------
+         8. SECTION 5: COURSE ENROLLMENT BUTTONS
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll('.enroll-plan-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const planName = btn.dataset.plan;
+          showToast(`Enrollment request initiated for ${planName}.`);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         9. TOP NAVBAR GLOBAL SEARCH (CLASS ROUTINE + SHARED RESOURCES)
+         ---------------------------------------------------------------------- */
+      const globalSearchForm = document.getElementById('globalSearchForm');
+      const globalSearchInput = document.getElementById('globalSearchInput');
+      const globalSearchDropdown = document.getElementById('globalSearchDropdown');
+      const searchResultsList = document.getElementById('searchResultsList');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+      function performGlobalSearch(query) {
+        const q = query.trim().toLowerCase();
+        if (!q) {
+          globalSearchDropdown.classList.add('hidden');
+          return;
+        }
+
+        const routineMatches = todaysClasses
+          .filter(c => c.subject.toLowerCase().includes(q) || c.teacher.toLowerCase().includes(q) || c.room.toLowerCase().includes(q))
+          .map(c => ({
+            type: 'Class Routine',
+            targetId: c.id,
+            title: c.subject,
+            subtitle: `${c.teacher} • ${format12Hour(c.start)} – ${format12Hour(c.end)}`
+          }));
+
+        const resourceMatches = sharedResources
+          .filter(r => r.title.toLowerCase().includes(q) || r.subject.toLowerCase().includes(q) || r.uploader.toLowerCase().includes(q))
+          .map(r => ({
+            type: 'Shared Resource',
+            targetId: r.id,
+            title: r.title,
+            subtitle: `${r.subject} • Shared by ${r.uploader}`
+          }));
+
+        const allMatches = [...routineMatches, ...resourceMatches];
+        globalSearchDropdown.classList.remove('hidden');
+
+        if (allMatches.length === 0) {
+          searchResultsList.innerHTML = `<p class="text-xs opacity-65 py-2 text-center">No matching routines or resources found for "${query}".</p>`;
+          return;
+        }
+
+        searchResultsList.innerHTML = allMatches.map(m => `
+          <button type="button" data-target="${m.targetId}"
+                  class="search-jump-btn w-full text-left p-2.5 rounded-xl border transition-colors hover:opacity-80 cursor-pointer flex items-start justify-between gap-2"
+                  style="background-color: var(--bg-surface-elevated); border-color: var(--border-hairline);">
+            <div class="min-w-0">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full inline-block mb-1"
+                    style="background-color: var(--accent-solid); color: var(--accent-solid-text);">
+                ${m.type}
+              </span>
+              <p class="text-xs font-bold truncate">${m.title}</p>
+              <p class="text-[11px] opacity-65 truncate">${m.subtitle}</p>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-50 mt-1"></i>
+          </button>
+        `).join('');
+
+        document.querySelectorAll('.search-jump-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetEl = document.getElementById(btn.dataset.target);
+            globalSearchDropdown.classList.add('hidden');
+            if (targetEl) {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              targetEl.classList.remove('search-match-highlight');
+              void targetEl.offsetWidth; // trigger reflow
+              targetEl.classList.add('search-match-highlight');
+            }
+          });
+        });
+      }
+
+      globalSearchInput.addEventListener('input', (e) => performGlobalSearch(e.target.value));
+      globalSearchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        performGlobalSearch(globalSearchInput.value);
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        globalSearchInput.value = '';
+        globalSearchDropdown.classList.add('hidden');
+      });
+
+      // Close search dropdown when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!globalSearchForm.contains(e.target) && !globalSearchDropdown.contains(e.target)) {
+          globalSearchDropdown.classList.add('hidden');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
